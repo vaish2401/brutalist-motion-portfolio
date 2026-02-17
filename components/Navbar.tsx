@@ -1,31 +1,40 @@
 import React from 'react';
 import logo from './resources/logo.png';
 
-const Navbar: React.FC = () => {
+const Navbar: React.FC<{ show: boolean }> = ({ show }) => {
   return (
-    /* Glass bar remains sleek (h-16 = 64px) */
-    <nav className="fixed top-0 left-0 w-full z-[90] h-16 flex items-center justify-center">
-      
-      {/* Liquid Glass Effect */}
+    <nav 
+      className={`fixed top-0 left-0 w-full z-[90] h-16 flex items-center justify-center transition-opacity duration-700 ${show ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
+    >
       <div className="absolute inset-0 bg-white/5 backdrop-blur-md border-b border-white/10 shadow-2xl" />
       
-      {/* Centering Container */}
       <div className="relative flex items-center justify-center w-full h-full">
         <img 
           src={logo} 
           alt="Logo" 
-          className="absolute object-contain"
+          className="nav-logo absolute object-contain block"
           style={{ 
-            height: '220px',      /* Increased from 180px to 220px */
+            height: 'var(--logo-height, 220px)', 
             width: 'auto',
-            maxHeight: 'none', 
-            maxWidth: 'none',
-            top: '50%',           /* Center point */
-            transform: 'translateY(-50%)', /* Keeps it perfectly balanced */
-            zIndex: 100
+            top: '50%',
+            left: '50%',
+            transform: 'translate(-50%, -50%)',
+            zIndex: 100,
+            transition: 'opacity 1s ease-in-out',
+            opacity: show ? 1 : 0
           }}
         />
       </div>
+
+      <style dangerouslySetInnerHTML={{ __html: `
+        :root { --logo-height: 220px; }
+        @media (max-width: 768px) {
+          :root { --logo-height: 120px; }
+          .nav-logo {
+            visibility: visible !important;
+          }
+        }
+      `}} />
     </nav>
   );
 };

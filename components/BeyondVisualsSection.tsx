@@ -1,4 +1,3 @@
-
 import React, { useEffect, useRef } from 'react';
 
 const BeyondVisualsSection: React.FC = () => {
@@ -12,13 +11,14 @@ const BeyondVisualsSection: React.FC = () => {
     if (!gsap || !ScrollTrigger) return;
 
     const ctx = gsap.context(() => {
-      // 1. SCROLL REVEAL: Cinematic entry
+      // 1. SCROLL REVEAL: Cinematic entry (DELAYED)
       const entryTl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: "top 80%", 
-          end: "top 20%", 
-          scrub: 1.8,
+          // Start: "top 40%" means the section must be much higher before animation starts
+          start: "top 40%", 
+          end: "top 0%", 
+          scrub: 2.5, // Slower, smoother scrub
         }
       });
 
@@ -39,10 +39,10 @@ const BeyondVisualsSection: React.FC = () => {
           scale: 1,
           filter: "blur(0px)",
           stagger: {
-            each: 0.08,
+            each: 0.12, // Increased stagger so characters arrive one-by-one
             from: "center"
           },
-          ease: "power4.out"
+          ease: "power3.out"
         }
       );
 
@@ -52,11 +52,11 @@ const BeyondVisualsSection: React.FC = () => {
           trigger: sectionRef.current,
           start: "top 20%",
           end: "bottom top",
-          scrub: 1.2,
+          scrub: 1.5,
         },
         skewX: -5,
         rotationZ: -2,
-        y: -150,
+        y: -100, // Reduced slightly to keep it in frame longer
         ease: "none"
       });
 
@@ -120,12 +120,11 @@ const BeyondVisualsSection: React.FC = () => {
     <section 
       ref={sectionRef}
       className="relative w-full h-[150vh] bg-black overflow-hidden flex flex-col items-center justify-center perspective-2000"
-      style={{ marginTop: "-20vh" }} 
+      style={{ marginTop: "-10vh" }} 
     >
-      {/* Background Kinetic Stroke Layer - Fixed clipping and layout */}
       <div 
         ref={bgTextRef}
-        className="absolute inset-0 flex flex-col items-center justify-center gap-0 pointer-events-none select-none overflow-visible z-0 opacity-40 transform-style-3d py-0"
+        className="absolute inset-0 flex flex-col items-center justify-center gap-0 pointer-events-none select-none overflow-visible z-0 opacity-30 transform-style-3d py-0"
       >
         <div className="bg-stroke-unit flex text-[50vw] font-black uppercase leading-none tracking-tighter whitespace-nowrap -translate-x-[10%] mb-[-0.2em]"
              style={{ WebkitTextStroke: '2px rgba(255,255,255,0.8)', color: 'transparent' }}>
@@ -135,13 +134,8 @@ const BeyondVisualsSection: React.FC = () => {
              style={{ WebkitTextStroke: '3px rgba(255,255,255,0.6)', color: 'transparent' }}>
           VISUALS VISUALS VISUALS
         </div>
-        <div className="bg-stroke-unit flex text-[50vw] font-black uppercase leading-none tracking-tighter whitespace-nowrap -translate-x-[20%]"
-             style={{ WebkitTextStroke: '2px rgba(255,255,255,0.4)', color: 'transparent' }}>
-          LIMITS LIMITS LIMITS
-        </div>
       </div>
 
-      {/* Main Content - No Glow, Sharp White */}
       <div 
         ref={textRef}
         className="relative z-10 flex flex-col items-center justify-center text-white w-full max-w-[95vw] transform-style-3d"
@@ -163,7 +157,6 @@ const BeyondVisualsSection: React.FC = () => {
         </div>
       </div>
 
-      {/* Basic Background Gradient to Ensure Text Legibility over Strokes */}
       <div className="absolute inset-0 pointer-events-none bg-radial-gradient from-transparent to-black opacity-60" />
       
       <style dangerouslySetInnerHTML={{ __html: `

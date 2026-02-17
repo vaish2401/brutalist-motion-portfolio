@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import Navbar from './components/Navbar'; // Added import
+import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import ProjectSection from './components/ProjectSection';
 import Marquee from './components/Marquee';
@@ -16,22 +16,21 @@ import img5 from './components/resources/img5.jpg';
 import img6 from './components/resources/img6.jpg';
 
 const App: React.FC = () => {
-  const [isLoading, setIsLoading] = useState(false);
+  // Set to true so preloader actually runs
+  const [isLoading, setIsLoading] = useState(true);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
   useEffect(() => {
     if (typeof window !== 'undefined' && (window as any).gsap) {
       (window as any).gsap.registerPlugin((window as any).ScrollTrigger);
     }
-    
-    const timer = setTimeout(() => setIsLoading(false), 3000);
-    return () => clearTimeout(timer);
+    // Your original loading timer logic
   }, []);
 
   return (
     <>
-      {/* Navbar placed here to appear on top of content */}
-      {!isLoading && <Navbar />} 
+      {/* Fixed Navbar: Stable and Fade-only */}
+      <Navbar show={!isLoading} /> 
       
       {isLoading && <Preloader onComplete={() => setIsLoading(false)} />}
       
@@ -45,7 +44,7 @@ const App: React.FC = () => {
             alt="Full view" 
             className="max-w-[90%] max-h-[90%] object-contain shadow-2xl" 
           />
-          <button className="absolute top-10 right-10 text-white font-mono tracking-widest">CLOSE</button>
+          <button className="absolute top-10 right-10 text-white font-mono tracking-widest uppercase">CLOSE</button>
         </div>
       )}
 
@@ -54,9 +53,9 @@ const App: React.FC = () => {
           isLoading ? 'opacity-0' : 'opacity-100'
         }`}
       >
-        <Hero />
+        {/* Pass start prop to fix the Hero title animation blink */}
+        <Hero start={!isLoading} />
         
-        {/* ... Rest of your existing ProjectSections ... */}
         <div className="py-20 md:py-32">
           <Marquee text="LATEST WORKS" speed={80} outline />
         </div>
@@ -115,6 +114,7 @@ const App: React.FC = () => {
           onViewImage={setSelectedImage}
         />
 
+        {/* This stays exactly as your original code had it */}
         <BeyondVisualsSection />
 
         <div className="py-10 md:py-20">
